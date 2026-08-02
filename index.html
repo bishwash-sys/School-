@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Dashboard - Karobar</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Include Auth script and protect the page instantly -->
+    <script src="auth.js"></script>
+    <script>
+        (async () => {
+            const ok = await requireAuth(); // redirects to login.html if not authenticated
+            if (ok) {
+                document.body.classList.remove('auth-pending');
+            }
+        })();
+    </script>
+</head>
+<body class="auth-pending">
+    <a href="#" class="logout-btn" onclick="logout()">Logout →</a>
+    <div class="container">
+        <header>
+            <h1> Karobar Activity Dashboard</h1>
+            <p>Track your chicken and feed sales</p>
+        </header>
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total Chicken Sold</h3>
+                <div class="value" id="totalChicken">0 kg</div>
+            </div>
+            <div class="stat-box">
+                <h3>Total Feed Sold</h3>
+                <div class="value" id="totalFeed">0 kg</div>
+            </div>
+            <div class="stat-box">
+                <h3>Total Balance</h3>
+                <div class="value" id="totalBalance">Rs. 0</div>
+            </div>
+        </div>
+        <div class="separator">
+            <nav>
+                <a href="#masu" class="nav-link active">मासु</a>
+                <a href="#dana" class="nav-link">दाना</a>
+                <a href="#logs" class="nav-link">अभिलेख</a>
+            </nav>
+        </div>
+
+        <div class="dashboard">
+            <!-- Chicken Sales Form -->
+             <section id="masu" class="tab-content active">
+            <div class="card">
+            
+                    
+                <h2>🐔 मासुको बिक्री </h2>
+                <form id="chickenForm">
+                    <div class="form-group">
+                        <label for="chickenDate">मिति </label>
+                        <input type="date" id="chickenDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="chickenKilo">मात्रा (kg)</label>
+                        <input type="number" id="chickenKilo" step="0.01" min="0" placeholder="Enter kilos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="chickenPrice">मूल्य प्रति किलो</label>
+                        <input type="number" id="chickenPrice" step="0.01" min="0" placeholder="Enter price" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="chickenNotes">Notes</label>
+                        <input type="text" id="chickenNotes" placeholder="Optional notes">
+                    </div>
+                    <button type="submit">Record Chicken Sale</button>
+                </form>
+                
+            </div></section>
+            <!-- Feed Sales Form -->
+             <section id="dana" class="tab-content">
+            <div class="card" >
+                <h2>🌾 दानको बिक्री </h2>
+                <form id="feedForm">
+                    <div class="form-group">
+                        <label for="feedDate">मिति </label>
+                        <input type="date" id="feedDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedKilo">मात्रा (kg)</label>
+                        <input type="number" id="feedKilo" step="0.01" min="0" placeholder="Enter kilos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedPrice">मूल्य प्रति किलो </label>
+                        <input type="number" id="feedPrice" step="0.01" min="0" placeholder="Enter price" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedNotes">Notes</label>
+                        <input type="text" id="feedNotes" placeholder="Optional notes">
+                    </div>
+                    <button type="submit">Record Feed Sale</button>
+                </form>
+            </div></section>
+        </div>
+        
+        <!-- Logs Section -->
+         <section id="logs" class="tab-content">
+        <div class="logs-section">
+            <h2>📋 गतिविधि सूची</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="all" onclick="showTab('all', event)">सबै गतिविधि</button>
+                <button class="tab-btn" data-tab="chicken" onclick="showTab('chicken', event)">🐔 कुखुरा मात्र</button>
+                <button class="tab-btn" data-tab="feed" onclick="showTab('feed', event)">🌾 दाना मात्र</button>
+            </div>
+            
+            <div id="logsContainer">
+                <div class="empty-message">अहिलेसम्म कुनै रेकर्ड छैन। बिक्री थपेर सुरु गर्नुहोस्!</div>
+            </div>
+        </div>
+    </div>
+    
+<script src="script.js"></script>
+</body>
+</html>

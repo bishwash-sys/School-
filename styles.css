@@ -1,0 +1,416 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body.auth-pending {
+            visibility: hidden;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: white;
+            color: #ff4444;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-decoration: none;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+            width: auto;
+        }
+        
+        .logout-btn:hover {
+            background: #fff0f0;
+            transform: translateY(-1px);
+        }
+        
+        .dashboard {
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        .logs-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .logs-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .logs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .logs-table thead {
+            background: #f5f5f5;
+        }
+        
+        .logs-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .logs-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logs-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .delete-btn {
+            background: #ff4444;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+        
+        .delete-btn:hover {
+            background: #cc0000;
+        }
+        
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-size: 1.1em;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-box h3 {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+   /*Hide sections by defaultand prep transtion*/
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        /*Show the active section*/
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /*Optional styling for active nav links*/
+        .nav-link.active {
+            font-weight: bold;
+            border-bottom: 2px solid #007bff;
+        }
+
+/*Container for navigation tabs*/
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+            background-color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        /*Styling for each navigation link*/
+        .nav-link {
+            position: relative;
+            padding: 10px 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s ease;
+              }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background: #007bff;
+            border-radius: 2px;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+        }
+        /*Hover effect for navigation links*/
+        .nav-link:hover {
+            color: #007bff;
+            background-color: #f0f7ff;
+        }
+        
+        /*Active state styling for the selected navigation link*/
+        .nav-link.active {
+            background: #007bff;
+            color: #e6f0ff;
+        }
+
+    /*Expand indicator line on active tab*/
+    .nav-link.active::after {
+        width: 80%;
+    }
+
+    /*Navigation container: centered, wraps on small screens*/
+    .separator {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        background-color: #ffffff;
+        padding: 10px 16px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /*Let the logs table scroll horizontally on narrow screens instead of breaking the layout*/
+    #logsContainer {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .logs-table {
+        min-width: 600px;
+    }
+
+    /*Mobile adjustments*/
+    @media (max-width: 768px) {
+        body {
+            padding: 12px;
+        }
+
+        .logout-btn {
+            top: 10px;
+            right: 10px;
+            padding: 6px 12px;
+            font-size: 0.8em;
+        }
+
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            padding: 14px;
+        }
+
+        .stat-box .value {
+            font-size: 1.4em;
+        }
+
+        nav {
+            width: 100%;
+            gap: 6px;
+            padding: 8px;
+        }
+
+        .nav-link {
+            flex: 1 1 auto;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 0.9em;
+        }
+
+        .card, .logs-section {
+            padding: 16px;
+        }
+
+        .tabs {
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1 1 auto;
+            padding: 8px 12px;
+            font-size: 0.9em;
+        }
+    }
+
+    @media (max-width: 480px) {
+        header h1 {
+            font-size: 1.4em;
+        }
+
+        header p {
+            font-size: 0.9em;
+        }
+
+        .stats {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .stat-box .value {
+            font-size: 1.2em;
+        }
+
+        .card h2, .logs-section h2 {
+            font-size: 1.2em;
+        }
+
+        input, button {
+            font-size: 0.95em;
+            padding: 10px;
+        }
+    }
